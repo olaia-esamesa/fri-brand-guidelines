@@ -5,6 +5,7 @@
 html,body{margin:0;height:100%;background:#0b0f14;overflow:hidden}
 #stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0}
 section{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden;box-sizing:border-box;opacity:0;visibility:hidden;transition:opacity .5s ease,visibility 0s linear .5s}
+video.fullvid{position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover;background:#0b3a33;z-index:2}
 section.on{opacity:1;visibility:visible;transition:opacity .5s ease,visibility 0s;z-index:1}
 section.fri{padding:0;font-family:'Geist',Arial,sans-serif;color:#001629}
 section.fri .bg{position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover}
@@ -627,7 +628,7 @@ body.idle #nav{opacity:0;transform:translate(-50%,8px);pointer-events:none}
 <p class="t" style="left:80px;top:760px;width:902px;line-height:30.45px;text-align:left;font-family:'Geist', Arial, sans-serif;font-weight:400;font-size:21px;color:#b0bbbf">The visual identity, from symbol to motion.</p>
 </section><section id="s132" class="fri" data-transition="fade" style="background:#0B3A33">
 <img class="bg" src="bg/132.jpg" alt="Slide artwork: 3.0.1 · How we look · Logo reveal (video placeholder)">
-</section><section id="s020" class="fri" data-transition="fade" style="background:#F5F6F4">
+<video class="fullvid" src="video/logo-reveal.mp4" playsinline preload="auto" aria-label="Logo reveal film"></video></section><section id="s020" class="fri" data-transition="fade" style="background:#F5F6F4">
 <img class="bg" src="bg/020.jpg" alt="Slide artwork: 3.1.0 · Identity suite · Divider">
 <p class="t" style="left:80px;top:44px;width:165px;line-height:16.9px;text-align:left;white-space:nowrap;font-family:'Geist Mono', 'Courier New', monospace;font-weight:400;font-size:13px;color:rgba(255,255,255,0.60);letter-spacing:0.080em;text-transform:uppercase">BRAND GUIDELINES</p>
 <p class="t" style="left:860px;top:44px;width:235px;line-height:16.9px;text-align:left;white-space:nowrap;font-family:'Geist Mono', 'Courier New', monospace;font-weight:400;font-size:13px;color:rgba(255,255,255,0.60);letter-spacing:0.080em;text-transform:uppercase">FORT RECOVERY INDUSTRIES</p>
@@ -1758,7 +1759,7 @@ body.idle #nav{opacity:0;transform:translate(-50%,8px);pointer-events:none}
 const S=[...document.querySelectorAll('section')],st=document.getElementById('stage'),num=document.getElementById('num'),bar=document.getElementById('bar'),pv=document.getElementById('prev'),nx=document.getElementById('next');
 let i=Math.max(0,Math.min(S.length-1,(parseInt(location.hash.slice(1))||1)-1));
 function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);st.style.transform=`scale(${k}) translate(-50%,-50%)`;st.style.left='50%';st.style.top='50%';st.style.transform=`translate(-50%,-50%) scale(${k})`;st.style.transformOrigin='50% 50%';}
-function show(n){i=Math.max(0,Math.min(S.length-1,n));S.forEach((s,k)=>s.classList.toggle('on',k===i));num.innerHTML='<b>'+(i+1)+'</b> / '+S.length;bar.style.width=((i+1)/S.length*100)+'%';pv.disabled=i===0;nx.disabled=i===S.length-1;history.replaceState(null,'','#'+(i+1));}
+function show(n){i=Math.max(0,Math.min(S.length-1,n));S.forEach((s,k)=>s.classList.toggle('on',k===i));num.innerHTML='<b>'+(i+1)+'</b> / '+S.length;bar.style.width=((i+1)/S.length*100)+'%';pv.disabled=i===0;nx.disabled=i===S.length-1;history.replaceState(null,'','#'+(i+1));document.querySelectorAll('video.fullvid').forEach(v=>{if(v.closest('section')===S[i]){try{v.currentTime=0}catch(e){};const p=v.play();if(p)p.catch(()=>{v.muted=true;v.play().catch(()=>{})})}else{v.pause()}});}
 addEventListener('resize',fit);
 addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){show(i+1);e.preventDefault()}else if(['ArrowLeft','PageUp','Backspace'].includes(e.key))show(i-1);else if(e.key==='Home')show(0);else if(e.key==='End')show(S.length-1);else if(e.key==='f')document.documentElement.requestFullscreen?.();});
 pv.onclick=()=>show(i-1);nx.onclick=()=>show(i+1);document.getElementById('fs').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(e){}};
