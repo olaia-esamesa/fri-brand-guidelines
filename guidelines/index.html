@@ -8,7 +8,7 @@
 <style>
 @font-face{font-family:'Geist';src:url(fonts/Geist-Variable.woff2) format('woff2');font-weight:100 900;font-display:swap}
 @font-face{font-family:'Geist Mono';src:url(fonts/GeistMono-Variable.woff2) format('woff2');font-weight:100 900;font-display:swap}
-:root{color-scheme:light dark;--app:light-dark(#ECEFEF,#000D18);--panel:light-dark(#FFFFFF,#001629);--card:light-dark(#F3F5F5,#0A2337);--ink:light-dark(#001629,#FFFFFF);--ink2:light-dark(#475765,#AEB9C2);--ink3:light-dark(#858F98,#6E7E8A);--line:light-dark(#E2E6E8,#163049);--hover:light-dark(#E3E7E8,#0E2A42);--logo:light-dark(#0F5E4E,#FFFFFF);--forest:#0F5E4E;--pine:#0B3A33;--navy:#001629;--lime:#B0E000;--mist:#E9ECED}
+:root{--icg:light-dark(transparent,#E9ECED);--icgt:light-dark(#475765,#475765);color-scheme:light dark;--app:light-dark(#ECEFEF,#000D18);--panel:light-dark(#FFFFFF,#001629);--card:light-dark(#F3F5F5,#0A2337);--ink:light-dark(#001629,#FFFFFF);--ink2:light-dark(#475765,#AEB9C2);--ink3:light-dark(#858F98,#6E7E8A);--line:light-dark(#E2E6E8,#163049);--hover:light-dark(#E3E7E8,#0E2A42);--logo:light-dark(#0F5E4E,#FFFFFF);--forest:#0F5E4E;--pine:#0B3A33;--navy:#001629;--lime:#B0E000;--mist:#E9ECED}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
@@ -199,25 +199,25 @@ main{background:var(--panel);border-radius:24px;padding:12px;min-height:calc(100
 .why span{font:12px 'Geist Mono',monospace;letter-spacing:.08em;color:var(--ink3)}
 .why b{font-weight:500;font-size:20px}
 .why p{margin:0;font-size:15px;color:var(--ink2)}
-.use{margin-top:14px;border-radius:16px;box-shadow:inset 0 0 0 1px var(--line);padding:14px 18px;font-size:14px;color:var(--ink2);display:flex;gap:12px;align-items:flex-start}
-.use b{font:11px 'Geist Mono',monospace;letter-spacing:.08em;color:var(--forest);white-space:nowrap;padding-top:3px}
+.useit{margin-top:14px;border-radius:16px;box-shadow:inset 0 0 0 1px var(--line);padding:14px 18px;font-size:14px;color:var(--ink2);display:flex;gap:12px;align-items:flex-start}
+.useit b{font:11px 'Geist Mono',monospace;letter-spacing:.08em;color:var(--forest);white-space:nowrap;padding-top:3px}
 .jrny{border-radius:24px;background:#001629;color:#fff;padding:clamp(20px,3vw,36px);overflow:hidden}
 .jrny svg{width:100%;height:auto;display:block}
 .jrny .cap3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
 @media(max-width:700px){.jrny .cap3{grid-template-columns:1fr}}
 .jrny .cap3 div{border-top:1px solid rgba(255,255,255,.2);padding-top:12px;font-size:14px;color:rgba(255,255,255,.8)}
 .jrny .cap3 b{display:block;color:#fff;font-weight:500;font-size:16px;margin-bottom:4px}
-.vals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-@media(max-width:900px){.vals{grid-template-columns:1fr}}
-.val{border-radius:24px;background:var(--card);padding:24px;display:flex;flex-direction:column;gap:14px}
-.val.base{background:#001629;color:#fff}.val.base .role,.val.base li{color:rgba(255,255,255,.82)}.val.base li span{color:#B0E000}.val.base ul{border-color:rgba(255,255,255,.2)}.val.base li{border-color:rgba(255,255,255,.12)}
-.val h3{margin:0;font-weight:400;font-size:clamp(30px,3vw,40px);letter-spacing:-.02em;line-height:1}
-.val .q{font-size:18px}
-.val .role{font:12px 'Geist Mono',monospace;letter-spacing:.06em;color:var(--ink3)}
-.val ul{list-style:none;margin:auto 0 0;padding:0;border-top:1px solid var(--line)}
-.val li{display:grid;grid-template-columns:28px 1fr;gap:8px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px;color:var(--ink2)}
-.val li:last-child{border:0}
-.val li span{font:12px 'Geist Mono',monospace;color:var(--forest);padding-top:2px}
+.vls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:900px){.vls{grid-template-columns:1fr}}
+.vlu{border-radius:24px;background:var(--card);padding:24px;display:flex;flex-direction:column;gap:14px}
+.vlu.base{background:#001629;color:#fff}.vlu.base .role,.vlu.base li{color:rgba(255,255,255,.82)}.vlu.base li span{color:#B0E000}.vlu.base ul{border-color:rgba(255,255,255,.2)}.vlu.base li{border-color:rgba(255,255,255,.12)}
+.vlu h3{margin:0;font-weight:400;font-size:clamp(30px,3vw,40px);letter-spacing:-.02em;line-height:1}
+.vlu .q{font-size:18px}
+.vlu .role{font:12px 'Geist Mono',monospace;letter-spacing:.06em;color:var(--ink3)}
+.vlu ul{list-style:none;margin:auto 0 0;padding:0;border-top:1px solid var(--line)}
+.vlu li{display:grid;grid-template-columns:28px 1fr;gap:8px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px;color:var(--ink2)}
+.vlu li:last-child{border:0}
+.vlu li span{font:12px 'Geist Mono',monospace;color:var(--forest);padding-top:2px}
 .tog{margin-top:12px;border-radius:24px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--line);padding:22px;display:grid;grid-template-columns:200px 1fr;gap:20px;align-items:center}
 @media(max-width:700px){.tog{grid-template-columns:1fr}}
 .tog span{font:12px 'Geist Mono',monospace;letter-spacing:.08em;color:var(--ink3)}
@@ -274,7 +274,7 @@ main{background:var(--panel);border-radius:24px;padding:12px;min-height:calc(100
       <div><span>02 · OUR PART</span><b>Alongside manufacturers</b><p>We join the customer’s team early and work it out with them.</p></div>
       <div><span>03 · THE RESULT</span><b>Reliable, finished parts</b><p>A launch they can plan around, and a business that keeps growing.</p></div>
     </div>
-    <div class="use"><b>USE IT</b>When someone asks what FRI does, start with the problem the customer has, then our part in solving it. Not with machines or square feet.</div>
+    <div class="useit"><b>USE IT</b>When someone asks what FRI does, start with the problem the customer has, then our part in solving it. Not with machines or square feet.</div>
   </div>
 
   <div class="sec" id="who-story" data-nav="Our story" data-title="Our story · every path needs a landmark, the fort, the customer journey">
@@ -309,10 +309,10 @@ main{background:var(--panel);border-radius:24px;padding:12px;min-height:calc(100
 
   <div class="sec" id="who-values" data-title="What we stand for · values, integrity, determination, ingenuity, values in action">
     <div class="sh"><h2>What we stand for</h2><div><p>Three values guide everyday decisions, on the floor and in the office. The strength of the fort is in those decisions.</p><p>Each value comes with three things anyone at FRI can do this week.</p></div></div>
-    <div class="vals">
-      <div class="val base"><span class="role">THE BASELINE · NON-NEGOTIABLE</span><h3>Integrity</h3><div class="q">We do what is right.</div><ul><li><span>01</span>Flag a defect the moment you see it.</li><li><span>02</span>Admit a mistake promptly so it can be fixed.</li><li><span>03</span>Follow the process when nobody is checking.</li></ul></div>
-      <div class="val"><span class="role">ENGINE OF PERSISTENCE</span><h3>Determination</h3><div class="q">We stay with the problem.</div><ul><li><span>01</span>Ask for help when a job becomes difficult.</li><li><span>02</span>Raise a recurring issue until it’s fixed.</li><li><span>03</span>See the job through to the finished part.</li></ul></div>
-      <div class="val"><span class="role">ENGINE OF INNOVATION</span><h3>Ingenuity</h3><div class="q">We look for a better way.</div><ul><li><span>01</span>Try a new approach when the usual one stops working.</li><li><span>02</span>Bring an option along with the problem.</li><li><span>03</span>Share what worked so the next job starts ahead.</li></ul></div>
+    <div class="vls">
+      <div class="vlu base"><span class="role">THE BASELINE · NON-NEGOTIABLE</span><h3>Integrity</h3><div class="q">We do what is right.</div><ul><li><span>01</span>Flag a defect the moment you see it.</li><li><span>02</span>Admit a mistake promptly so it can be fixed.</li><li><span>03</span>Follow the process when nobody is checking.</li></ul></div>
+      <div class="vlu"><span class="role">ENGINE OF PERSISTENCE</span><h3>Determination</h3><div class="q">We stay with the problem.</div><ul><li><span>01</span>Ask for help when a job becomes difficult.</li><li><span>02</span>Raise a recurring issue until it’s fixed.</li><li><span>03</span>See the job through to the finished part.</li></ul></div>
+      <div class="vlu"><span class="role">ENGINE OF INNOVATION</span><h3>Ingenuity</h3><div class="q">We look for a better way.</div><ul><li><span>01</span>Try a new approach when the usual one stops working.</li><li><span>02</span>Bring an option along with the problem.</li><li><span>03</span>Share what worked so the next job starts ahead.</li></ul></div>
     </div>
     <div class="tog"><span>HOW THEY WORK TOGETHER</span><p>Integrity is the baseline. Determination and ingenuity are the two engines that move FRI forward, and each checks the other: keep going, but be willing to change how.</p></div>
   </div>
@@ -1657,7 +1657,7 @@ main{background:var(--panel);border-radius:24px;padding:12px;min-height:calc(100
 <section class="chap" id="c-downloads" data-ch="downloads">
   <div class="hero short" style="background:linear-gradient(135deg,#0B3A33,#0F5E4E)">
     <div class="top"><span>Resources</span><span>Master files</span></div>
-    <div class="bot"><h1>Downloads</h1><div><p>Every logo version in green, white and lime, as SVG and PNG. Fonts and templates follow as the other chapters are built.</p></div></div>
+    <div class="bot"><h1>Downloads</h1><div><p>Master files: every logo version, the icon and graphic packs, and the fonts.</p></div></div>
   </div>
   <div class="sec" id="dl-logos" data-title="Logo files · SVG and PNG, logo pack ZIP">
     <div class="sh"><h2>Logo files</h2><div><p>The complete pack has the six versions plus the line symbol, in every approved color, as SVG and transparent PNG.</p><p><button class="btn pri" id="zip">Download logo pack (.zip)</button></p></div></div>
@@ -1948,8 +1948,8 @@ function lib(){if(LS==='iso'&&LZ<24){LZ=24;$$('#lsize button').forEach(b=>b.setA
  if(LUC)items.forEach(([k])=>{if(!ICONS[k]&&LUC[k])ICONS[k]=lucSvg(LUC[k][0])});
  const total=items.length;items=items.slice(0,LMAX);
  if(!LSel||!items.some(i=>i[0]===LSel))LSel=items[0]&&items[0][0];
- const bg=LC==='#FFFFFF'?'#001629':'transparent';
- $('#icg').innerHTML=items.length?items.map(([k,n])=>`<button class="ict" data-k="${k}" aria-pressed="${k===LSel}" style="background:${bg}"><div class="g"><div data-icon="${k}" style="width:${LZ}px;color:${LC}"></div></div><span style="${LC==='#FFFFFF'?'color:#AEB9C2':''}">${n}</span></button>`).join(''):'<p class="note">No icons match. Try another word, or a broader one like “arrow” or “box”.</p>';
+ const bg=LC==='#FFFFFF'?'#001629':'var(--icg)';
+ $('#icg').innerHTML=items.length?items.map(([k,n])=>`<button class="ict" data-k="${k}" aria-pressed="${k===LSel}" style="background:${bg}"><div class="g"><div data-icon="${k}" style="width:${LZ}px;color:${LC}"></div></div><span style="color:${LC==='#FFFFFF'?'#AEB9C2':'var(--icgt)'}">${n}</span></button>`).join(''):'<p class="note">No icons match. Try another word, or a broader one like “arrow” or “box”.</p>';
  $('#icmore').innerHTML=total>items.length?`<button class="btn" id="lmore">Show more · ${(total-items.length).toLocaleString('en-US')} left</button>`:'';
  const n=items.find(i=>i[0]===LSel);
  $('#icsel').innerHTML=n?`<div class="g" style="background:${bg};border-radius:8px;padding:4px"><div data-icon="${LSel}" style="color:${LC}"></div></div><div><b>${n[1]}</b><small>${ISO.includes(LSel)?'Illustrative · 1.25 px':'Lucide · 1.5 px'} · ${LZ} px</small></div><span class="sp"></span><button class="btn" data-icdl="svg">SVG</button><button class="btn" data-icdl="png">PNG</button><button class="btn" data-icdl="name">Copy name</button>`:'';
