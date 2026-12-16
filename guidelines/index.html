@@ -264,7 +264,7 @@ main{background:var(--panel);border-radius:24px;padding:12px;min-height:calc(100
     <div class="bot"><h1>Who we are</h1><div><p>Why FRI exists, what we stand for, who we serve and what we can prove.</p></div></div>
   </div>
 
-  <div class="sec" id="who-why" data-title="Why we exist · mission, the story in one line">
+  <div class="sec" id="who-why" data-nav="Why we exist" data-title="Why we exist · mission, the story in one line">
     <div class="sh"><h2 class="big1">We help manufacturers turn demanding component challenges into reliable, finished parts.</h2><div><p>This is the story in one line. Everything else in this guide, from the logo to a quote email, should support it.</p><p>Too many good products are held back by parts that are hard to make. We exist to get them made, so manufacturers can grow.</p></div></div>
     <div class="why">
       <div><span>01 · THE PROBLEM</span><b>A part that holds everything up</b><p>A design that’s hard to make, a supplier you can’t rely on, a launch date that won’t move.</p></div>
@@ -274,7 +274,7 @@ main{background:var(--panel);border-radius:24px;padding:12px;min-height:calc(100
     <div class="use"><b>USE IT</b>When someone asks what FRI does, start with the problem the customer has, then our part in solving it. Not with machines or square feet.</div>
   </div>
 
-  <div class="sec" id="who-story" data-title="Our story · every path needs a landmark, the fort, the customer journey">
+  <div class="sec" id="who-story" data-nav="Our story" data-title="Our story · every path needs a landmark, the fort, the customer journey">
     <div class="sh"><h2>Every path needs a landmark</h2><div><p>Every customer is on a journey of their own, toward growth, revenue and their own goals. The customer is the main character; FRI helps them get there.</p><p>The fort is what makes that journey possible. When the part is hard, we help them launch, deliver and grow. It is also where we come from: Fort Recovery, Ohio, where casting started in 1945 with aluminum horns poured in a backyard.</p></div></div>
     <div class="jrny">
       <svg viewBox="0 0 1000 300" role="img" aria-label="The customer journey: from start, past a launch deadline, a new platform, a redesign and tooling surprises, to FRI, and on to growth">
@@ -734,7 +734,7 @@ main{background:var(--panel);border-radius:24px;padding:12px;min-height:calc(100
     <div class="pal" id="pal2" style="margin-top:12px"></div>
   </div>
 
-  <div class="sec" id="color-balance" data-title="Balance · proportions">
+  <div class="sec" id="color-balance" data-nav="Balance" data-title="Balance · proportions">
     <div class="sh"><h2>Built on green. Grounded by navy.</h2><div><p>Forest green as the brand color, deep navy to ground it, and a sharp lime used sparingly, like a signal on the line. Neutrals do the quiet work.</p><p>The overall balance across a set of materials, not a rule for every single piece.</p></div></div>
     <div class="bal" id="bal"></div>
     <div class="bal-l" id="ball"></div>
@@ -1280,7 +1280,7 @@ main{background:var(--panel);border-radius:24px;padding:12px;min-height:calc(100
     <div class="bot"><h1>Graphic language</h1><div><p>The unit, the parting line and the grid.</p></div></div>
   </div>
 
-  <div class="sec" id="graphic-line" data-title="The parting line · where it comes from, the mold, the logotype, the symbol">
+  <div class="sec" id="graphic-line" data-nav="The parting line" data-title="The parting line · where it comes from, the mold, the logotype, the symbol">
     <div class="sh"><h2 class="plq">Every FRI part carries the line where the mold closed. Our identity carries it too.</h2><div><p>FRI makes die-cast parts. Metal is injected into a mold made of two halves. Where they meet, every part keeps a fine seam: the parting line.</p><p>It is already in the brand: the cut in the O and the D, and the split down the middle of the symbol.</p></div></div>
     <div class="g3">
       <div class="oc"><div class="ey">THE MOLD</div><div class="art"><div data-td="mold" style="width:78%;color:var(--ink)" role="img" aria-label="Technical drawing of an open mold"></div></div><p>Two halves that close with precision to make one part.</p></div>
@@ -1448,7 +1448,7 @@ main{background:var(--panel);border-radius:24px;padding:12px;min-height:calc(100
     <div class="bot"><h1>Imagery</h1><div><p>Parts, people and the plant floor.</p></div></div>
   </div>
 
-  <div class="sec" id="imagery-worlds" data-title="Three worlds · product, process, people, micro and macro">
+  <div class="sec" id="imagery-worlds" data-nav="Three worlds" data-title="Three worlds · product, process, people, micro and macro">
     <div class="sh"><h2 class="plq">We look where the two halves meet: the part, the process and the hands that make it.</h2><div><p>Precision you can see, made by people you can trust.</p><p>Three worlds: product, process and people. Each one is seen in macro and micro, from the whole plant to the finish on the surface of the metal.</p></div></div>
     <div class="worlds">
       <div class="hd">PRODUCT</div><div class="hd">PROCESS</div><div class="hd">PEOPLE</div>
@@ -1727,7 +1727,7 @@ $('#stubs').innerHTML=CH.filter(c=>c.parts).map(c=>`<section class="chap" id="c-
 
 /* subsections + counts */
 CH.forEach(c=>{const secs=$$(`#c-${c.id} .sec[id]`);const real=c.parts?c.parts.length:secs.length;$(`[data-count="${c.id}"]`).textContent=real;
- if(!c.parts)$(`[data-subs="${c.id}"]`).innerHTML=secs.map(s=>`<a href="#${s.id}" data-sec="${s.id}">${esc(s.querySelector('h2').textContent)}</a>`).join('')});
+ if(!c.parts)$(`[data-subs="${c.id}"]`).innerHTML=secs.map(s=>`<a href="#${s.id}" data-sec="${s.id}">${esc(s.dataset.nav||s.querySelector('h2').textContent)}</a>`).join('')});
 
 /* routing */
 let cur='';
@@ -2121,7 +2121,7 @@ $('#vin').addEventListener('input',vcheck);vcheck();
 })();
 
 /* search */
-const IDX=$$('.sec[id]').map(s=>({id:s.id,ch:s.closest('.chap').dataset.ch,t:(s.querySelector('h2')||{}).textContent||s.dataset.title,k:(s.dataset.title+' '+s.textContent).toLowerCase().replace(/\s+/g,' ')}));
+const IDX=$$('.sec[id]').map(s=>({id:s.id,ch:s.closest('.chap').dataset.ch,t:s.dataset.nav||(s.querySelector('h2')||{}).textContent||s.dataset.title,k:(s.dataset.title+' '+s.textContent).toLowerCase().replace(/\s+/g,' ')}));
 const q=$('#q'),res=$('#res');
 q.addEventListener('input',()=>{const v=q.value.trim().toLowerCase();if(!v){res.classList.remove('on');return}
  const hits=IDX.filter(i=>v.split(/\s+/).every(w=>i.k.includes(w))).slice(0,10);
