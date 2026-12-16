@@ -150,7 +150,10 @@ main{background:var(--panel);border-radius:24px;padding:12px;min-height:calc(100
   .scale .where{font-size:13px;opacity:.8}
   @media(max-width:760px){.scale{grid-template-columns:1fr}}
   .idea{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-  .idea div{border-radius:24px;background:var(--card);padding:22px;min-height:170px;display:flex;flex-direction:column;justify-content:space-between}
+  .idea>div{border-radius:24px;background:var(--card);padding:22px;min-height:170px;display:flex;flex-direction:column;justify-content:space-between;gap:16px}
+  .idea .ia{aspect-ratio:4/3;display:grid;place-items:center;position:relative}
+  .idea .ia.ph{border-radius:14px;overflow:hidden}
+  .idea .ia.ph img{width:100%;height:100%;object-fit:cover;object-position:40% 50%}
   .idea b{font-weight:500}
   .idea span{color:var(--ink2);font-size:14px}
   @media(max-width:900px){.idea{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -166,10 +169,10 @@ main{background:var(--panel);border-radius:24px;padding:12px;min-height:calc(100
   <div class="sec" id="intro-idea" data-title="One idea behind it all · the parting line">
     <div class="sh"><h2>One idea behind it all</h2><div><p>Every element comes from the same place: the parting line, where the two halves of a mold meet to make one part.</p><p>It shows up as a cut, a split, a line and a point of view.</p></div></div>
     <div class="idea">
-      <div><b>The logotype</b><span>The cut in every closed letter.</span></div>
-      <div><b>The symbol</b><span>Split down the middle.</span></div>
-      <div><b>The drawings</b><span>Two halves, one part.</span></div>
-      <div><b>The point of view</b><span>Through the gap between machines.</span></div>
+      <div><b>The logotype</b><div class="ia"><div data-logo="logotype" style="width:82%;color:var(--logo)"></div></div><span>The cut in every closed letter.</span></div>
+      <div><b>The symbol</b><div class="ia"><div data-logo="symbol" style="width:34%;color:var(--logo)"></div><span class="splitax" aria-hidden="true"></span></div><span>Split down the middle.</span></div>
+      <div><b>The drawings</b><div class="ia"><div data-td="mold" style="width:74%;color:var(--ink)" role="img" aria-label="Technical drawing of an open mold"></div></div><span>Two halves, one part.</span></div>
+      <div><b>The point of view</b><div class="ia ph"><img src="assets/im/thru2.jpg" alt="Robot cell seen through the gap between two machines" loading="lazy"></div><span>Through the gap between machines.</span></div>
     </div>
   </div>
   <div class="sec" id="intro-scale" data-title="From expressive to functional">
