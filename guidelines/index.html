@@ -34,6 +34,75 @@ html{scroll-behavior:smooth}
 @keyframes hIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+
+.pg{border:1px solid var(--line);border-radius:24px;overflow:hidden;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line)}
+@media(max-width:900px){.pg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pg>*{background:var(--panel);min-width:0;display:flex;flex-direction:column}
+.pg .pf{height:clamp(130px,14vw,200px);padding:14px 16px;display:flex;flex-direction:column;justify-content:space-between}
+.pg .pf span{font:11px 'Geist Mono',monospace;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
+.pg .pf b{font-weight:500;font-size:18px}
+.pg .pn{flex:1;display:flex;justify-content:space-between;gap:8px;padding:10px 14px;font-size:13px;color:var(--ink2);border-top:1px solid var(--line)}
+.pg .pn em{font-style:normal;font-family:'Geist Mono',monospace;color:var(--ink3)}
+.pg .pa{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line)}
+.pg .pa button{all:unset;box-sizing:border-box;text-align:center;min-height:38px;font:11.5px 'Geist Mono',monospace;color:var(--ink2);cursor:pointer;padding:0 4px}
+.pg .pa button+button{border-left:1px solid var(--line)}
+.pg .pa button:hover{background:var(--hover);color:var(--ink)}
+.pg .pa button:focus-visible{outline:2px solid var(--forest);outline-offset:-2px}
+.pg .note2{grid-column:span 2;padding:20px 22px;justify-content:center;gap:6px}
+.pg .note2 b{font-weight:500;font-size:17px}.pg .note2 span{color:var(--ink2);font-size:15px}
+@media(max-width:520px){.pg .note2{grid-column:auto}}
+.cvt{border:1px solid var(--line);border-radius:24px;overflow:hidden}
+.cvt .r{display:grid;grid-template-columns:minmax(160px,1.4fr) repeat(4,minmax(0,1fr));align-items:center;border-top:1px solid var(--line);min-height:46px}
+.cvt .r:first-child{border-top:0}
+.cvt .r.h{min-height:38px;background:var(--card)}
+.cvt .r.h span{font:11px 'Geist Mono',monospace;letter-spacing:.08em;color:var(--ink3);padding:0 14px;text-transform:uppercase}
+.cvt .nm{display:flex;align-items:center;gap:10px;padding:0 14px;font-size:14px;font-weight:500}
+.cvt .nm i{width:16px;height:16px;border-radius:4px;flex:none;box-shadow:0 0 0 1px var(--line)}
+.cvt .r button{all:unset;box-sizing:border-box;height:100%;min-height:46px;display:flex;align-items:center;padding:0 14px;font:12.5px 'Geist Mono',monospace;color:var(--ink2);cursor:pointer;border-left:1px solid var(--line)}
+.cvt .r button:hover{background:var(--hover);color:var(--ink)}
+.cvt .r button:focus-visible{outline:2px solid var(--forest);outline-offset:-2px}
+@media(max-width:760px){.cvt .r{grid-template-columns:1fr}.cvt .r button{white-space:nowrap;padding-top:2px;padding-bottom:2px}.cvt .r.h{display:none}.cvt .nm{grid-column:1/-1;padding:12px 14px 4px}.cvt .r button{border-left:0;min-height:36px}.cvt .r button::before{content:attr(data-l);color:var(--ink3);margin-right:8px}}
+/* ===== spec chapters (Logo, Color) ===== */
+.chap.spec .sec{border-top:1px solid var(--line);margin-top:clamp(28px,4vw,56px);padding-top:clamp(28px,3.4vw,48px)}
+.chap.spec .hero+.sec{border-top:0;margin-top:0}
+.chap.spec .sh{display:block;margin-bottom:24px}
+.chap.spec .sh h2{font-size:clamp(28px,2.6vw,36px);letter-spacing:-.02em;line-height:1.1}
+.chap.spec .sh>div{max-width:68ch;margin-top:10px}
+.chap.spec .sh p{max-width:none}
+.chap.spec .grid,.chap.spec .donts,.chap.spec .place,.chap.spec .rules3,.chap.spec .cv,.chap.spec .cs,.chap.spec .grads,.chap.spec .rec,.chap.spec .cdn,.chap.spec .pairs{gap:1px!important;background:var(--line);border:1px solid var(--line);border-radius:24px;overflow:hidden}
+.chap.spec .grid>*,.chap.spec .donts>*,.chap.spec .place>*,.chap.spec .rules3>*,.chap.spec .cv>*,.chap.spec .cs>*,.chap.spec .grads>*,.chap.spec .rec>*,.chap.spec .cdn>*,.chap.spec .pairs>*{background:var(--panel);border-radius:0!important;min-width:0}
+.chap.spec .tile,.chap.spec .dn .pv,.chap.spec .cv .pv,.chap.spec .cs .pv,.chap.spec .mins,.chap.spec .rules3 div{border-radius:0!important}
+.chap.spec .cap,.chap.spec .dn p{margin:0;padding:12px 16px 16px}
+.chap.spec .place>div{padding:16px}
+.chap.spec .chips{padding:0 16px 16px;margin-top:0}
+/* light hero test */
+.hero.lite{background:var(--card);color:var(--ink)}
+.hero.lite::after{display:none}
+.hero.lite .top{color:var(--ink3);font:12px 'Geist Mono',monospace;letter-spacing:.08em}
+.hero.lite .bot{grid-template-columns:minmax(0,1fr)}
+.hero.lite .bot p{margin:14px 0 0;max-width:46ch;color:var(--ink2);font-size:16px}
+.hero.lite .lat{position:absolute;inset:0 0 0 42%;background:url(assets/gl/p_lattice_l.svg) center/cover;opacity:.9;-webkit-mask:linear-gradient(90deg,transparent,#000 40%);mask:linear-gradient(90deg,transparent,#000 40%)}
+.hero.lite .bigsym{position:absolute;right:clamp(28px,9%,140px);top:50%;transform:translateY(-50%);width:clamp(90px,13vw,190px);color:var(--forest);z-index:1}
+@media(max-width:700px){.hero.lite .lat{inset:0 0 0 30%;opacity:.5}.hero.lite .bigsym{top:28px;transform:none;width:64px}}
+/* versions grid */
+.vg{border:1px solid var(--line);border-radius:24px;overflow:hidden;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line)}
+.vg>*{background:var(--panel);min-width:0}
+.vg .vh{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:16px 18px;flex-wrap:wrap}
+.vg .vh b{font-weight:500;font-size:17px}
+.vg .vh b small{font:11px 'Geist Mono',monospace;letter-spacing:.08em;color:var(--ink3);font-weight:400;margin-left:10px;text-transform:uppercase}
+.vg .vh span{font-size:14px;color:var(--ink2)}
+.vg .vt{display:flex;flex-direction:column}
+.vg .vp{height:clamp(150px,16vw,210px);display:grid;place-items:center;padding:24px}
+.vg .vp [data-logo]{max-width:78%}
+.vg .vl{display:flex;justify-content:space-between;padding:9px 14px;font:11px 'Geist Mono',monospace;letter-spacing:.06em;color:var(--ink3);border-top:1px solid var(--line);text-transform:uppercase}
+.vg .va{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line)}
+.vg .va button{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:6px;min-height:40px;font:12px 'Geist Mono',monospace;color:var(--ink2);cursor:pointer}
+.vg .va button+button{border-left:1px solid var(--line)}
+.vg .va button:hover{background:var(--hover);color:var(--ink)}
+.vg .va button:focus-visible{outline:2px solid var(--forest);outline-offset:-2px}
+.vg .va svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:1.75}
+@media(max-width:600px){.vg{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -548,10 +617,10 @@ main{background:var(--panel);border-radius:24px;padding:12px;min-height:calc(100
   <div class="next"><button class="btn pri" data-go="logo">Next · Logo →</button></div>
 </section>
 
-<section class="chap" id="c-logo" data-ch="logo">
-  <div class="hero short lgh" style="background-image:url(assets/img/spotlight.jpg);background-position:left 20%"><div class="sym" data-logo="symbol" aria-hidden="true"></div>
+<section class="chap spec" id="c-logo" data-ch="logo">
+  <div class="hero short lite"><div class="lat" aria-hidden="true"></div><div class="bigsym" data-logo="symbol" aria-hidden="true"></div>
     <div class="top"><span>03 · How we look</span><span>3.2</span></div>
-    <div class="bot"><h1>Logo</h1><div><p>The fort, built from stacked units, and the name, locked together. Use the master files below; the logo never changes.</p></div></div>
+    <div class="bot"><div><h1>Logo</h1><p>The fort, built from stacked units, and the name, locked together. Copy or download any version below; the logo never changes.</p></div></div>
   </div>
 
   <div class="sec" id="logo-concept" data-title="Concept · fort, mold, symbol">
@@ -615,9 +684,9 @@ main{background:var(--panel);border-radius:24px;padding:12px;min-height:calc(100
   .ver .dlb .btn{width:100%}
   </style>
   <div class="sec" id="logo-versions" data-title="Versions and downloads · horizontal, stacked, FRI, 1 line, logotype, symbol">
-    <div class="sh"><h2>Versions</h2><div><p>Two primary logos, four supporting versions. Start with the horizontal or the stacked logo: between them they cover almost every use.</p><p>Turn to the other four only when neither fits, and never stretch a version to make it fit. Pick a color and download the master file.</p></div></div>
-    <div class="vers" id="vers"></div>
-    <p class="note" id="dlnote">SVG for print and web, PNG (2400 px, transparent) for office tools.</p>
+    <div class="sh"><h2>Versions</h2><div><p>Two primary logos, four supporting versions. Start with the horizontal or the stacked logo: between them they cover almost every use.</p><p>Turn to the other four only when neither fits, and never stretch a version to make it fit. Copy or download the master file for each background.</p></div></div>
+    <div class="vg" id="vers"></div>
+    <p class="note" id="dlnote">Copy SVG pastes the code into Figma, Illustrator or a web page. SVG for print and web, PNG (2400 px, transparent) for office tools. Lime versions are in Downloads.</p>
   </div>
 
   <style>
@@ -793,7 +862,7 @@ main{background:var(--panel);border-radius:24px;padding:12px;min-height:calc(100
 .cia .a{grid-row:span 2}.cia .f{grid-row:span 2}
 @media(max-width:800px){.cia{grid-template-columns:1fr 1fr}.cia .a,.cia .f{grid-row:auto}}
 </style>
-<section class="chap" id="c-color" data-ch="color">
+<section class="chap spec" id="c-color" data-ch="color">
   <div class="hero short lt glow">
     <div class="top"><span>03 · How we look</span><span>3.3</span></div>
     <div class="bot"><h1>Color</h1><div><p>Forest green leads. Navy grounds it. Lime signals. A palette from the plant floor and the Ohio landscape.</p></div></div>
@@ -801,8 +870,13 @@ main{background:var(--panel);border-radius:24px;padding:12px;min-height:calc(100
 
   <div class="sec" id="color-palette" data-title="The palette · Forest green, Pine green, Deep navy, Harbor blue, Lime, Bright lime, HEX RGB CMYK Pantone">
     <div class="sh"><h2>The palette</h2><div><p>Forest green carries the brand. Deep navy and Harbor blue give it depth and contrast, accents signal. Neutrals and text build the interface.</p><p>Click any value to copy it. CMYK and Pantone are proposed and still to be validated with the printer.</p></div></div>
-    <div class="pal" id="pal1"></div>
-    <div class="pal" id="pal2" style="margin-top:12px"></div>
+    <div class="pg" id="pal1"></div>
+    <div class="pg" id="pal2" style="margin-top:12px"></div>
+  </div>
+
+  <div class="sec" id="color-values" data-title="Color values · HEX RGB CMYK Pantone table, copy">
+    <div class="sh"><h2>Color values</h2><div><p>Every value in one table. HEX and RGB for screens, CMYK and Pantone for print. Click a value to copy it.</p><p>Use the values exactly as they are: never tint or shift them.</p></div></div>
+    <div class="cvt" id="cvt" role="table" aria-label="Color values"></div>
   </div>
 
   <div class="sec" id="color-balance" data-nav="Balance" data-title="Balance · proportions">
@@ -813,7 +887,7 @@ main{background:var(--panel);border-radius:24px;padding:12px;min-height:calc(100
 
   <div class="sec" id="color-neutrals" data-title="Neutrals and text · White, Mist, Steel, Slate, Text 72 48 24">
     <div class="sh"><h2>Neutrals and text</h2><div><p>White is the base background. Mist is for surfaces, cards and separators; Steel for lines and borders; Slate for icons and large captions.</p><p>Text is always Deep navy, in four steps: full strength for headlines and key figures, 72% for paragraphs, lighter steps for captions and dividers.</p></div></div>
-    <div class="pal" id="pal3"></div>
+    <div class="pg" id="pal3"></div>
     <div class="txt" id="txt" style="margin-top:12px"></div>
   </div>
 
@@ -1861,11 +1935,12 @@ function paint(){try{bld()}catch(e){}
 
  $$('[data-logo]').forEach(el=>{if(!el.dataset.done){el.innerHTML=LOGOS[el.dataset.logo]||'';el.dataset.done=1;const s=el.querySelector('svg');if(s){s.setAttribute('role','img');s.setAttribute('aria-label','Fort Recovery Industries '+el.dataset.logo+' logo');s.style.width='100%';s.style.height='auto'}}})}
 function versions(){
- $('#vers').innerHTML=VERS.map(v=>`<div class="ver" data-k="${v.k}"><div class="pv" style="background:#fff"><div data-logo="${v.k}" style="color:#0F5E4E;width:${v.k==='symbol'?'30%':v.k==='stacked'?'48%':'100%'}"></div></div><h3>${v.n}<small>${v.tag}</small></h3><p>${v.u}</p><div class="row">${COLS.map((c,i)=>`<button class="sw" aria-label="${c.n}" aria-pressed="${i===0}" data-col="${c.k}" style="background:${c.hex}"></button>`).join('')}</div><div class="dlb"><button class="btn" data-dl="svg">SVG</button><button class="btn" data-dl="png">PNG</button></div></div>`).join('');
- $('#vers').addEventListener('click',async e=>{const card=e.target.closest('.ver');if(!card)return;const k=card.dataset.k;
-  const sw=e.target.closest('.sw');if(sw){card.querySelectorAll('.sw').forEach(b=>b.setAttribute('aria-pressed',b===sw));const c=COLS.find(x=>x.k===sw.dataset.col);card.querySelector('.pv').style.background=c.bg;card.querySelector('[data-logo]').style.color=c.hex;return}
-  const d=e.target.closest('[data-dl]');if(!d)return;const c=COLS.find(x=>x.k===card.querySelector('.sw[aria-pressed=true]').dataset.col);
-  if(d.dataset.dl==='svg')save(fname(k,c.k,'svg'),new Blob([svgFile(k,c.hex)],{type:'image/svg+xml'}));else{try{save(fname(k,c.k,'png'),await pngBlob(k,c.hex))}catch(err){toast('PNG could not be made here')}}})}
+ const IC={copy:'<svg viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>',dl:'<svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>'};
+ const T=[{k:'green',lab:'On light · Forest green',bg:'#FFFFFF',hex:'#0F5E4E'},{k:'white',lab:'On dark · White',bg:'#001629',hex:'#FFFFFF'}];
+ $('#vers').innerHTML=VERS.map(v=>`<div class="vh"><b>${v.n}<small>${v.tag}</small></b><span>${v.u}</span></div>`+T.map(t=>`<div class="vt" data-k="${v.k}" data-c="${t.k}"><div class="vp" style="background:${t.bg}"><div data-logo="${v.k}" style="color:${t.hex};width:${v.k==='symbol'?'22%':v.k==='stacked'?'40%':v.k==='fri'?'48%':'100%'}"></div></div><div class="vl"><span>${t.lab}</span><span>${t.hex}</span></div><div class="va"><button data-a="copy" aria-label="Copy ${v.n} ${t.k} SVG code">${IC.copy} Copy SVG</button><button data-a="svg" aria-label="Download ${v.n} ${t.k} SVG">${IC.dl} SVG</button><button data-a="png" aria-label="Download ${v.n} ${t.k} PNG">${IC.dl} PNG</button></div></div>`).join('')).join('');
+ $('#vers').addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b)return;const t=b.closest('.vt'),k=t.dataset.k,c=COLS.find(x=>x.k===t.dataset.c),v=VERS.find(x=>x.k===k);
+  if(b.dataset.a==='copy'){try{await navigator.clipboard.writeText(svgFile(k,c.hex));toast(`Copied ${v.n} logo · ${c.n} · SVG`)}catch(err){toast('Copy not available here')}return}
+  if(b.dataset.a==='svg')save(fname(k,c.k,'svg'),new Blob([svgFile(k,c.hex)],{type:'image/svg+xml'}));else{try{save(fname(k,c.k,'png'),await pngBlob(k,c.hex))}catch(err){toast('PNG could not be made here')}}})}
 function dlist(){
  const items=[...VERS,{k:'symbol-line',n:'Symbol · line',tag:'Engraving and large posters'}];
  $('#dlist').innerHTML=items.map(v=>`<div class="dlr"><div class="pv"><div data-logo="${v.k}" style="width:${/symbol/.test(v.k)?'34px':'100%'}"></div></div><div class="grow"><b>${v.n}</b><small>${v.tag}</small></div><div class="acts">${COLS.map(c=>`<button class="btn" data-f="${v.k}|${c.k}|svg">${c.n} SVG</button><button class="btn" data-f="${v.k}|${c.k}|png">PNG</button>`).join('')}</div></div>`).join('');
@@ -1912,10 +1987,12 @@ slate:['Slate','#6E8187','110 · 129 · 135','19 · 4 · 0 · 47','7544 C','Icon
 const lum=h=>{const c=[1,3,5].map(i=>parseInt(h.substr(i,2),16)/255).map(v=>v<=.03928?v/12.92:((v+.055)/1.055)**2.4);return .2126*c[0]+.7152*c[1]+.0722*c[2]};
 const ratio=(a,b)=>{const x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
 const inkOn=h=>lum(h)>.35?'#001629':'#FFFFFF';
-const swatch=(k,big)=>{const [n,hex,rgb,cmyk,pms,use,role]=P[k];const ink=inkOn(hex);return `<div class="sw2${big?' big':''}"><div class="fill" style="background:${hex};color:${ink};${hex==='#FFFFFF'?'box-shadow:inset 0 0 0 1px var(--line);border-radius:24px 24px 0 0':''}"><span style="opacity:.75">${role}</span><b>${n}</b></div><div class="vals"><button data-copy="${hex}"><span>HEX</span>${hex}</button><button data-copy="rgb(${rgb.replace(/ · /g,', ')})"><span>RGB</span>${rgb}</button><button data-copy="${cmyk.replace(/ · /g,' ')}"><span>CMYK*</span>${cmyk}</button><button data-copy="PMS ${pms}"><span>PMS*</span>${pms}</button></div><p class="use">${use}</p></div>`};
-$('#pal1').innerHTML=['forest','pine'].map(k=>swatch(k,1)).join('')+['navy','harbor'].map(k=>swatch(k,1)).join('');
-$('#pal2').innerHTML=['lime','blime'].map(k=>swatch(k)).join('')+`<div class="sw2 span2" style="background:var(--card);padding:22px;justify-content:center"><b style="font-weight:500;font-size:17px;margin-bottom:6px">Accents are signals</b><span style="color:var(--ink2);font-size:15px">Lime and Bright lime in small amounts, on green, navy or photography. Once per layout. Never as text on white: Lime on white is 2.6:1.</span></div>`;
+const swatch=(k)=>{const [n,hex,rgb,cmyk,pms,use,role]=P[k];const ink=inkOn(hex);const rgbv=`rgb(${rgb.replace(/ · /g,', ')})`,cmykv=`cmyk(${cmyk.replace(/ · /g,', ')})`;
+ return `<div><div class="pf" style="background:${hex};color:${ink}"><span>${role}</span><b>${n}</b></div><div class="pn"><span>${use.split(':')[0].split('.')[0]}</span><em>${hex}</em></div><div class="pa"><button data-copy="${hex}" aria-label="Copy ${n} HEX">HEX</button><button data-copy="${rgbv}" aria-label="Copy ${n} RGB">RGB</button><button data-copy="${cmykv}" aria-label="Copy ${n} CMYK">CMYK</button></div></div>`};
+$('#pal1').innerHTML=['forest','pine','navy','harbor'].map(k=>swatch(k)).join('');
+$('#pal2').innerHTML=['lime','blime'].map(k=>swatch(k)).join('')+`<div class="note2"><b>Accents are signals</b><span>Lime and Bright lime in small amounts, on green, navy or photography. Once per layout. Never as text on white: Lime on white is 2.6:1.</span></div>`;
 $('#pal3').innerHTML=['white','mist','steel','slate'].map(k=>swatch(k)).join('');
+$('#cvt').innerHTML=`<div class="r h" role="row"><span role="columnheader">Color</span><span role="columnheader">HEX</span><span role="columnheader">RGB</span><span role="columnheader">CMYK</span><span role="columnheader">Pantone</span></div>`+Object.keys(P).map(k=>{const [n,hex,rgb,cmyk,pms]=P[k];return `<div class="r" role="row"><span class="nm" role="rowheader"><i style="background:${hex}"></i>${n}</span><button role="cell" data-l="HEX" data-copy="${hex}">${hex}</button><button role="cell" data-l="RGB" data-copy="rgb(${rgb.replace(/ · /g,', ')})">${rgb.replace(/ · /g,', ')}</button><button role="cell" data-l="CMYK" data-copy="cmyk(${cmyk.replace(/ · /g,', ')})">${cmyk.replace(/ · /g,', ')}</button><button role="cell" data-l="PMS" data-copy="${pms==='–'?'':'PMS '+pms}"${pms==='–'?' disabled':''}>${pms}</button></div>`}).join('');
 $('#txt').innerHTML=[['Text','#001629','Headlines, leads, key figures'],['Text 72','#475765','Paragraphs and body text'],['Text 48','#858F98','Captions, disabled'],['Text 24','#C2C7CC','Dividers, placeholders']].map(t=>`<div><div class="aa" style="color:${t[1]}">Aa</div><b>${t[0]}</b><small>${t[2]}</small><div class="chips"><button class="chip" data-copy="${t[1]}"><i style="background:${t[1]}"></i>${t[1]}</button></div></div>`).join('');
 const BAL=[['White',34,'#FFFFFF'],['Forest green',24,'#0F5E4E'],['Mist',10,'#E9ECED'],['Pine green',8,'#0B3A33'],['Deep navy',8,'#001629'],['Harbor blue',4,'#063C58'],['Steel',4,'#B0BBBF'],['Slate',3,'#6E8187'],['Lime',3,'#87AC00'],['Bright lime',2,'#B0E000']];
 $('#bal').innerHTML=BAL.map(b=>`<div style="width:${b[1]}%;background:${b[2]};color:${inkOn(b[2])}" title="${b[0]} ${b[1]}%">${b[1]>=8?b[1]+'%':''}</div>`).join('');
