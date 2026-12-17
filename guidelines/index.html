@@ -38,7 +38,7 @@ html{scroll-behavior:smooth}
 
 .pg{border:1px solid var(--line);border-radius:24px;overflow:hidden;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line)}
 @media(max-width:900px){.pg{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.pg>*{background:var(--panel);min-width:0;display:flex;flex-direction:column}
+.pg>*{background:var(--card);min-width:0;display:flex;flex-direction:column}
 .pg .pf{height:clamp(130px,14vw,200px);padding:14px 16px;display:flex;flex-direction:column;justify-content:space-between}
 .pg .pf span{font:11px 'Geist Mono',monospace;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
 .pg .pf b{font-weight:500;font-size:18px}
@@ -52,10 +52,10 @@ html{scroll-behavior:smooth}
 .pg .note2{grid-column:span 2;padding:20px 22px;justify-content:center;gap:6px}
 .pg .note2 b{font-weight:500;font-size:17px}.pg .note2 span{color:var(--ink2);font-size:15px}
 @media(max-width:520px){.pg .note2{grid-column:auto}}
-.cvt{border:1px solid var(--line);border-radius:24px;overflow:hidden}
+.cvt{border:1px solid var(--line);border-radius:24px;overflow:hidden;background:var(--card)}
 .cvt .r{display:grid;grid-template-columns:minmax(160px,1.4fr) repeat(4,minmax(0,1fr));align-items:center;border-top:1px solid var(--line);min-height:46px}
 .cvt .r:first-child{border-top:0}
-.cvt .r.h{min-height:38px;background:var(--card)}
+.cvt .r.h{min-height:38px;background:var(--hover)}
 .cvt .r.h span{font:11px 'Geist Mono',monospace;letter-spacing:.08em;color:var(--ink3);padding:0 14px;text-transform:uppercase}
 .cvt .nm{display:flex;align-items:center;gap:10px;padding:0 14px;font-size:14px;font-weight:500}
 .cvt .nm i{width:16px;height:16px;border-radius:4px;flex:none;box-shadow:0 0 0 1px var(--line)}
@@ -71,7 +71,7 @@ html{scroll-behavior:smooth}
 .chap.spec .sh>div{max-width:68ch;margin-top:10px}
 .chap.spec .sh p{max-width:none}
 .chap.spec .grid,.chap.spec .donts,.chap.spec .place,.chap.spec .rules3,.chap.spec .cv,.chap.spec .cs,.chap.spec .grads,.chap.spec .rec,.chap.spec .cdn,.chap.spec .pairs{gap:1px!important;background:var(--line);border:1px solid var(--line);border-radius:24px;overflow:hidden}
-.chap.spec .grid>*,.chap.spec .donts>*,.chap.spec .place>*,.chap.spec .rules3>*,.chap.spec .cv>*,.chap.spec .cs>*,.chap.spec .grads>*,.chap.spec .rec>*,.chap.spec .cdn>*,.chap.spec .pairs>*{background:var(--panel);border-radius:0!important;min-width:0}
+.chap.spec .grid>*,.chap.spec .donts>*,.chap.spec .place>*,.chap.spec .rules3>*,.chap.spec .cv>*,.chap.spec .cs>*,.chap.spec .grads>*,.chap.spec .rec>*,.chap.spec .cdn>*,.chap.spec .pairs>*{background:var(--card);border-radius:0!important;min-width:0}
 .chap.spec .tile,.chap.spec .dn .pv,.chap.spec .cv .pv,.chap.spec .cs .pv,.chap.spec .mins,.chap.spec .rules3 div{border-radius:0!important}
 .chap.spec .cap,.chap.spec .dn p{margin:0;padding:12px 16px 16px}
 .chap.spec .place>div{padding:16px}
@@ -87,7 +87,7 @@ html{scroll-behavior:smooth}
 @media(max-width:700px){.hero.lite .lat{inset:0 0 0 30%;opacity:.5}.hero.lite .bigsym{top:28px;transform:none;width:64px}}
 /* versions grid */
 .vg{border:1px solid var(--line);border-radius:24px;overflow:hidden;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line)}
-.vg>*{background:var(--panel);min-width:0}
+.vg>*{background:var(--card);min-width:0}
 .vg .vh{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:16px 18px;flex-wrap:wrap}
 .vg .vh b{font-weight:500;font-size:17px}
 .vg .vh b small{font:11px 'Geist Mono',monospace;letter-spacing:.08em;color:var(--ink3);font-weight:400;margin-left:10px;text-transform:uppercase}
@@ -1936,7 +1936,7 @@ function paint(){try{bld()}catch(e){}
  $$('[data-logo]').forEach(el=>{if(!el.dataset.done){el.innerHTML=LOGOS[el.dataset.logo]||'';el.dataset.done=1;const s=el.querySelector('svg');if(s){s.setAttribute('role','img');s.setAttribute('aria-label','Fort Recovery Industries '+el.dataset.logo+' logo');s.style.width='100%';s.style.height='auto'}}})}
 function versions(){
  const IC={copy:'<svg viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>',dl:'<svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>'};
- const T=[{k:'green',lab:'On light · Forest green',bg:'#FFFFFF',hex:'#0F5E4E'},{k:'white',lab:'On dark · White',bg:'#001629',hex:'#FFFFFF'}];
+ const T=[{k:'green',lab:'On light · Forest green',bg:'#F3F5F5',hex:'#0F5E4E'},{k:'white',lab:'On dark · White',bg:'#001629',hex:'#FFFFFF'}];
  $('#vers').innerHTML=VERS.map(v=>`<div class="vh"><b>${v.n}<small>${v.tag}</small></b><span>${v.u}</span></div>`+T.map(t=>`<div class="vt" data-k="${v.k}" data-c="${t.k}"><div class="vp" style="background:${t.bg}"><div data-logo="${v.k}" style="color:${t.hex};width:${v.k==='symbol'?'22%':v.k==='stacked'?'40%':v.k==='fri'?'48%':'100%'}"></div></div><div class="vl"><span>${t.lab}</span><span>${t.hex}</span></div><div class="va"><button data-a="copy" aria-label="Copy ${v.n} ${t.k} SVG code">${IC.copy} Copy SVG</button><button data-a="svg" aria-label="Download ${v.n} ${t.k} SVG">${IC.dl} SVG</button><button data-a="png" aria-label="Download ${v.n} ${t.k} PNG">${IC.dl} PNG</button></div></div>`).join('')).join('');
  $('#vers').addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b)return;const t=b.closest('.vt'),k=t.dataset.k,c=COLS.find(x=>x.k===t.dataset.c),v=VERS.find(x=>x.k===k);
   if(b.dataset.a==='copy'){try{await navigator.clipboard.writeText(svgFile(k,c.hex));toast(`Copied ${v.n} logo · ${c.n} · SVG`)}catch(err){toast('Copy not available here')}return}
