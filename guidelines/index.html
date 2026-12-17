@@ -64,6 +64,37 @@ html{scroll-behavior:smooth}
 .cvt .r button:focus-visible{outline:2px solid var(--forest);outline-offset:-2px}
 @media(max-width:760px){.cvt .r{grid-template-columns:1fr}.cvt .r button{white-space:nowrap;padding-top:2px;padding-bottom:2px}.cvt .r.h{display:none}.cvt .nm{grid-column:1/-1;padding:12px 14px 4px}.cvt .r button{border-left:0;min-height:36px}.cvt .r button::before{content:attr(data-l);color:var(--ink3);margin-right:8px}}
 /* ===== spec chapters (Logo, Color) ===== */
+/* sgrid fixes */
+.chap.sgrid #txt{gap:1px;background:var(--line);border:1px solid var(--line);border-radius:24px;overflow:hidden}
+.chap.sgrid #txt>div{border-radius:0}
+.chap.sgrid .gr{padding-bottom:16px}
+.chap.sgrid .gr .fill{border-radius:0}
+.chap.sgrid .gr p{margin:12px 16px 0}
+.chap.sgrid .gr .row{margin:10px 16px 0}
+.cvt .r{grid-template-columns:minmax(150px,1.1fr) minmax(0,.9fr) minmax(0,1.1fr) minmax(0,1.3fr) minmax(0,1fr)}
+.cvt .r button{white-space:nowrap;padding:0 12px;font-size:12px}
+@media(max-width:900px){.cvt .r{grid-template-columns:1fr 1fr}.cvt .r.h{display:none}.cvt .nm{grid-column:1/-1;padding:12px 14px 4px}.cvt .r button{border-left:0;min-height:34px}.cvt .r button::before{content:attr(data-l);color:var(--ink3);margin-right:8px;min-width:34px}}
+.cvt .nm{white-space:nowrap}
+@media(max-width:400px){.cvt .r button{padding:0 10px;font-size:11.5px}}
+
+.rc .pv{container-type:inline-size}
+.chap .rc .pv h4{font-size:min(28px,11cqi)}
+.chap.sgrid .rc .mix{margin:14px 16px 0}
+.chap.sgrid .rc p{margin:0;padding:10px 16px 16px}
+.chap.sgrid .cs{grid-template-columns:minmax(0,1.4fr) minmax(300px,1fr)}
+@media(max-width:900px){.chap.sgrid .cs{grid-template-columns:1fr}}
+.mins div{flex-wrap:wrap}
+
+.chap.sgrid .grads>*>:first-child,.chap.sgrid .rec>*>:first-child,.chap.sgrid .cdn>*>:first-child,.chap.sgrid .pairs>*{border-radius:0!important}
+.chap.sgrid .cdn p{margin:0;padding:12px 16px 16px}
+.cdn .pv{container-type:inline-size}
+.chap .cdn .pv h4{font-size:min(26px,9cqi)}
+.pg .pn{flex-wrap:wrap;row-gap:2px}
+.pg .pn em{flex:none}
+.mins [data-logo]{flex:0 1 auto;min-width:0}
+.mins span{flex:none}
+@media(max-width:1100px){.chap .bal div{font-size:0;padding:10px 0}.chap .bal div:nth-child(-n+2){font-size:12px;padding:10px}}
+
 .chap.sgrid .sec{border-top:1px solid var(--line);margin-top:clamp(28px,4vw,56px);padding-top:clamp(28px,3.4vw,48px)}
 .chap.sgrid .hero+.sec{border-top:0;margin-top:0}
 .chap.sgrid .sh{display:block;margin-bottom:24px}
