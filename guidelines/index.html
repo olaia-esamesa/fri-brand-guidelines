@@ -173,6 +173,31 @@ main{background:var(--panel);border-radius:24px;padding:12px;min-height:calc(100
   .bcon .bci{border-top:1px solid rgba(255,255,255,.25);padding-top:14px}
   .bcon .bci span{color:rgba(255,255,255,.7)}
   .use p{margin:0;color:var(--ink2);font-size:15px}
+  .sc2{display:flex;flex-direction:column;gap:12px}
+  .trk{position:relative;height:28px;margin:0 calc(100%/6)}
+  .trk i{position:absolute;left:0;right:0;top:13px;height:2px;background:linear-gradient(90deg,#0F5E4E,#001629 50%,#B0BBBF)}
+  .trk b{position:absolute;top:7px;width:14px;height:14px;border-radius:50%;transform:translateX(-50%);background:var(--app,#fff);box-shadow:inset 0 0 0 2px #0F5E4E}
+  .trk b:nth-of-type(2){box-shadow:inset 0 0 0 2px #001629}.trk b:nth-of-type(3){box-shadow:inset 0 0 0 2px #B0BBBF}
+  @media(max-width:760px){.trk{display:none}}
+  .sc2 .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  @media(max-width:760px){.sc2 .cols{grid-template-columns:1fr}}
+  .sc2 .col{border-radius:24px;background:var(--card);padding:20px;display:flex;flex-direction:column;gap:10px}
+  .sc2 .lvl{font:11px 'Geist Mono',monospace;letter-spacing:.08em;color:var(--ink3)}
+  .sc2 .col>b{font-weight:400;font-size:clamp(22px,2.2vw,28px);letter-spacing:-.02em;line-height:1.1}
+  .sc2 figure{margin:6px 0 4px;border-radius:14px;overflow:hidden;aspect-ratio:4/3;background:var(--panel)}
+  .sc2 figure img{width:100%;height:100%;object-fit:cover;display:block}
+  .sc2 .col p{margin:0;font-size:14px;color:var(--ink2)}
+  .sc2 .col em{font-style:normal;display:block;font:11px 'Geist Mono',monospace;letter-spacing:.08em;color:var(--ink3);margin-bottom:4px;text-transform:uppercase}
+  .chg{border-radius:24px;background:var(--card);padding:6px 20px}
+  .chg .r{display:grid;grid-template-columns:150px repeat(3,minmax(0,1fr));gap:16px;padding:13px 0;border-bottom:1px solid var(--line);font-size:14px;color:var(--ink2)}
+  .chg .r:last-child{border:0}
+  .chg .r span:first-child{color:var(--ink);font-weight:500}
+  .chg .r.h span{font:11px 'Geist Mono',monospace;letter-spacing:.08em;color:var(--ink3);font-weight:400;text-transform:uppercase}
+  @media(max-width:760px){.chg .r{grid-template-columns:1fr;gap:4px}.chg .r.h{display:none}.chg .r span:not(:first-child)::before{font:11px 'Geist Mono',monospace;letter-spacing:.06em;color:var(--ink3);margin-right:8px}.chg .r span:nth-child(2)::before{content:'EXPRESSIVE'}.chg .r span:nth-child(3)::before{content:'BALANCED'}.chg .r span:nth-child(4)::before{content:'FUNCTIONAL'}}
+  .nomix{border-radius:24px;padding:20px 24px;box-shadow:inset 0 0 0 1.5px #C2410C;display:grid;grid-template-columns:220px 1fr;gap:16px;align-items:start}
+  @media(max-width:760px){.nomix{grid-template-columns:1fr;gap:6px}}
+  .nomix span{font:11px 'Geist Mono',monospace;letter-spacing:.08em;color:#C2410C;padding-top:3px}
+  .nomix p{margin:0;font-size:15px}
   .scale{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
   .scale .lv{border-radius:24px;padding:24px;min-height:220px;display:flex;flex-direction:column;justify-content:space-between}
   .scale h3{margin:0;font-weight:400;font-size:28px;letter-spacing:-.02em}
@@ -206,15 +231,27 @@ main{background:var(--panel);border-radius:24px;padding:12px;min-height:calc(100
       <div><b>The point of view</b><div class="ia ph"><img src="assets/im/thru2.jpg" alt="Robot cell seen through the gap between two machines" loading="lazy"></div><span>Through the gap between machines.</span></div>
     </div>
   </div>
-  <div class="sec" id="intro-scale" data-title="From expressive to functional">
-    <div class="sh"><h2>From expressive to functional</h2><div><p>One kit, three levels. Choose a point on the scale for each piece, and never mix both ends in one layout.</p></div></div>
-    <div class="scale">
-      <div class="lv" style="background:var(--forest);color:#fff"><div><h3>Expressive</h3><p>Hero photography, Forest and navy, big statements, lime as a single accent.</p></div><span class="where">Campaigns, covers, events, social</span></div>
-      <div class="lv" style="background:var(--navy);color:#fff"><div><h3>Balanced</h3><p>Color panels with drawings in white and one key figure.</p></div><span class="where">Website, sales deck, LinkedIn</span></div>
-      <div class="lv" style="background:var(--card)"><div><h3>Functional</h3><p style="color:var(--ink2)">Paper and white, drawings in navy, Geist Mono for facts, lime only as a marker.</p></div><span class="where" style="color:var(--ink3)">Spec sheets, quotes, documents</span></div>
+  <div class="sec" id="intro-scale" data-title="From expressive to functional · how loud should a piece be, campaign, sales deck, spec sheet" data-nav="Expressive to functional">
+    <div class="sh"><h2>From expressive to functional</h2><div><p>Every piece sits somewhere between loud and quiet. A campaign poster has to grab attention; a spec sheet has to be easy to read.</p><p>Decide where your piece sits before you start, and keep the whole piece at that level.</p></div></div>
+    <div class="sc2">
+      <div class="trk" aria-hidden="true"><i></i><b style="left:0"></b><b style="left:50%"></b><b style="left:100%"></b></div>
+      <div class="cols">
+        <div class="col"><span class="lvl">01 · EXPRESSIVE</span><b>Grab attention</b><figure><img class="zm" src="assets/ba/outdoor_1.jpg" alt="Bus shelter poster: an expressive piece" loading="lazy"></figure><p><em>Use it for</em>Campaigns, covers, trade shows, outdoor, social posts.</p></div>
+        <div class="col"><span class="lvl">02 · BALANCED</span><b>Explain and persuade</b><figure><img class="zm" src="assets/ba/digital_1.jpg" alt="LinkedIn post: a balanced piece" loading="lazy"></figure><p><em>Use it for</em>Website, sales decks, LinkedIn, brochures.</p></div>
+        <div class="col"><span class="lvl">03 · FUNCTIONAL</span><b>Inform clearly</b><figure><img class="zm" src="assets/ba/documents_2.jpg" alt="Invoice: a functional piece" loading="lazy"></figure><p><em>Use it for</em>Spec sheets, quotes, letters, reports, signage.</p></div>
+      </div>
+      <div class="chg" role="table" aria-label="What changes from expressive to functional">
+        <div class="r h" role="row"><span role="columnheader">WHAT CHANGES</span><span role="columnheader">Expressive</span><span role="columnheader">Balanced</span><span role="columnheader">Functional</span></div>
+        <div class="r" role="row"><span role="rowheader">Photography</span><span role="cell">One big photo, edge to edge</span><span role="cell">Photos next to text</span><span role="cell">Small, or none</span></div>
+        <div class="r" role="row"><span role="rowheader">Color</span><span role="cell">Forest or navy backgrounds, or the Glow</span><span role="cell">Color panels on white</span><span role="cell">White paper, navy text</span></div>
+        <div class="r" role="row"><span role="rowheader">Type</span><span role="cell">One big headline, few words</span><span role="cell">Headline plus a short paragraph</span><span role="cell">Body text, tables, facts in Geist Mono</span></div>
+        <div class="r" role="row"><span role="rowheader">Lime</span><span role="cell">One accent</span><span role="cell">One tag or one key figure</span><span role="cell">Only as a small marker</span></div>
+        <div class="r" role="row"><span role="rowheader">Graphics</span><span role="cell">Patterns and the parting line</span><span role="cell">Drawings in white on color</span><span role="cell">Drawings in navy, icons</span></div>
+      </div>
+      <div class="nomix"><span>DON’T MIX THE TWO ENDS</span><p>A spec sheet with a full-page photo and the Glow, or a poster full of tables and small print, both feel wrong. If you’re not sure, choose Balanced.</p></div>
     </div>
   </div>
-  <div class="next"><button class="btn pri" data-go="logo">Next · Logo →</button></div>
+  <div class="next"><button class="btn pri" data-go="who">Next · Who we are →</button></div>
 </section>
 
 <!-- ============ LOGO ============ -->
