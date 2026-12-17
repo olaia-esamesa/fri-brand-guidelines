@@ -64,6 +64,15 @@ html{scroll-behavior:smooth}
 .cvt .r button:focus-visible{outline:2px solid var(--forest);outline-offset:-2px}
 @media(max-width:760px){.cvt .r{grid-template-columns:1fr}.cvt .r button{white-space:nowrap;padding-top:2px;padding-bottom:2px}.cvt .r.h{display:none}.cvt .nm{grid-column:1/-1;padding:12px 14px 4px}.cvt .r button{border-left:0;min-height:36px}.cvt .r button::before{content:attr(data-l);color:var(--ink3);margin-right:8px}}
 /* ===== spec chapters (Logo, Color) ===== */
+
+.ch i{width:28px;height:28px;border-radius:8px}
+.ch i.tic{display:grid;place-items:center;box-shadow:inset 0 0 0 1px rgba(0,22,41,.06)}
+.ch i.tic svg{width:16px;height:16px}
+.ch i.tic b{width:15px;display:block}
+.ch i.tic b svg{width:100%;height:auto}
+.ch i.tia,.ch .tia{font:600 12px/1 'Geist',sans-serif;letter-spacing:-.02em}
+.ch i.tcol{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;overflow:hidden;place-items:stretch}
+.ch i.tcol u{display:block}
 /* sgrid fixes */
 .chap.sgrid #txt{gap:1px;background:var(--line);border:1px solid var(--line);border-radius:24px;overflow:hidden}
 .chap.sgrid #txt>div{border-radius:0}
@@ -1907,7 +1916,22 @@ const COLS=[{k:'green',n:'Green',hex:'#0F5E4E',bg:'#FFFFFF'},{k:'white',n:'White
 
 /* sidebar */
 const toc=$('#toc');
-toc.innerHTML=CH.map(c=>{return `<button class="ch" data-go="${c.id}"><i style="background-image:url(${c.img})"></i><span>${esc(c.t)}</span><em data-count="${c.id}"></em></button><div class="subs" data-subs="${c.id}"></div>`}).join('');
+const SV=(d,st='')=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ${st}>${d}</svg>`;
+const TI={
+ intro:['#0F5E4E','#fff',SV('<path d="M12 6.5C10 5 7 4.5 3 5v13c4-.5 7 0 9 1.5 2-1.5 5-2 9-1.5V5c-4-.5-7 0-9 1.5z"/><path d="M12 6.5v13"/>')],
+ who:['#063C58','#fff',SV('<path d="M3 21V10l5 3V10l5 3V6l8 4v11z"/><path d="M8 17h1M12 17h1M16 17h1"/>')],
+ speak:['#E9ECED','#0F5E4E',SV('<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M9 11h6M9 14h4"/>')],
+ logo:['#E9ECED','#0F5E4E','<b data-logo="symbol"></b>'],
+ color:['','','<u style="background:#0F5E4E"></u><u style="background:#001629"></u><u style="background:#B0E000"></u><u style="background:#E9ECED"></u>'],
+ type:['#001629','#fff','<span class="tia">Aa</span>'],
+ icons:['#E9ECED','#001629',SV('<rect x="3" y="3" width="7" height="7" rx="1.5"/><circle cx="17.5" cy="6.5" r="3.5"/><path d="M3 21l3.5-6 3.5 6z"/><path d="M14 14h7M17.5 14v7"/>')],
+ graphic:['#0F5E4E','#B0E000',SV('<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/>')],
+ imagery:['#0B3A33','#fff',SV('<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/>')],
+ action:['#E9ECED','#0F5E4E',SV('<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 13h6M8 16h4"/>')],
+ downloads:['#B0E000','#001629',SV('<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>')]
+};
+const tic=c=>{const t=TI[c.id];if(!t||t[2]==='IMG')return `<i style="background-image:url(${c.img})"></i>`;return `<i class="tic${c.id==='color'?' tcol':''}" style="background:${t[0]||'none'};color:${t[1]||'inherit'}">${t[2]}</i>`};
+toc.innerHTML=CH.map(c=>{return `<button class="ch" data-go="${c.id}">${tic(c)}<span>${esc(c.t)}</span><em data-count="${c.id}"></em></button><div class="subs" data-subs="${c.id}"></div>`}).join('');
 
 /* stub chapters */
 $('#stubs').innerHTML=CH.filter(c=>c.parts).map(c=>`<section class="chap" id="c-${c.id}" data-ch="${c.id}"><div class="hero short" style="background-image:url(${c.img})"><div class="top"><span>${c.num}</span><span>In progress</span></div><div class="bot"><h1>${esc(c.t)}</h1><div><p>${esc(c.d)}</p></div></div></div><div class="soon sec" id="${c.id}-soon" data-title="${esc(c.t)} · coming next"><div><h2>Coming next</h2><p style="color:var(--ink2);max-width:46ch">This chapter is being built in the same format as Logo. Until then it is complete in the brand guidelines presentation.</p><p><a class="btn" href="https://olaia-esamesa.github.io/fri-brand-guidelines/" target="_blank" rel="noopener">Open the presentation ↗</a></p></div><ul>${c.parts.map(p=>`<li>${esc(p)}</li>`).join('')}</ul></div></section>`).join('');
