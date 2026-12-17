@@ -64,18 +64,18 @@ html{scroll-behavior:smooth}
 .cvt .r button:focus-visible{outline:2px solid var(--forest);outline-offset:-2px}
 @media(max-width:760px){.cvt .r{grid-template-columns:1fr}.cvt .r button{white-space:nowrap;padding-top:2px;padding-bottom:2px}.cvt .r.h{display:none}.cvt .nm{grid-column:1/-1;padding:12px 14px 4px}.cvt .r button{border-left:0;min-height:36px}.cvt .r button::before{content:attr(data-l);color:var(--ink3);margin-right:8px}}
 /* ===== spec chapters (Logo, Color) ===== */
-.chap.spec .sec{border-top:1px solid var(--line);margin-top:clamp(28px,4vw,56px);padding-top:clamp(28px,3.4vw,48px)}
-.chap.spec .hero+.sec{border-top:0;margin-top:0}
-.chap.spec .sh{display:block;margin-bottom:24px}
-.chap.spec .sh h2{font-size:clamp(28px,2.6vw,36px);letter-spacing:-.02em;line-height:1.1}
-.chap.spec .sh>div{max-width:68ch;margin-top:10px}
-.chap.spec .sh p{max-width:none}
-.chap.spec .grid,.chap.spec .donts,.chap.spec .place,.chap.spec .rules3,.chap.spec .cv,.chap.spec .cs,.chap.spec .grads,.chap.spec .rec,.chap.spec .cdn,.chap.spec .pairs{gap:1px!important;background:var(--line);border:1px solid var(--line);border-radius:24px;overflow:hidden}
-.chap.spec .grid>*,.chap.spec .donts>*,.chap.spec .place>*,.chap.spec .rules3>*,.chap.spec .cv>*,.chap.spec .cs>*,.chap.spec .grads>*,.chap.spec .rec>*,.chap.spec .cdn>*,.chap.spec .pairs>*{background:var(--card);border-radius:0!important;min-width:0}
-.chap.spec .tile,.chap.spec .dn .pv,.chap.spec .cv .pv,.chap.spec .cs .pv,.chap.spec .mins,.chap.spec .rules3 div{border-radius:0!important}
-.chap.spec .cap,.chap.spec .dn p{margin:0;padding:12px 16px 16px}
-.chap.spec .place>div{padding:16px}
-.chap.spec .chips{padding:0 16px 16px;margin-top:0}
+.chap.sgrid .sec{border-top:1px solid var(--line);margin-top:clamp(28px,4vw,56px);padding-top:clamp(28px,3.4vw,48px)}
+.chap.sgrid .hero+.sec{border-top:0;margin-top:0}
+.chap.sgrid .sh{display:block;margin-bottom:24px}
+.chap.sgrid .sh h2{font-size:clamp(28px,2.6vw,36px);letter-spacing:-.02em;line-height:1.1}
+.chap.sgrid .sh>div{max-width:68ch;margin-top:10px}
+.chap.sgrid .sh p{max-width:none}
+.chap.sgrid .grid,.chap.sgrid .donts,.chap.sgrid .place,.chap.sgrid .rules3,.chap.sgrid .cv,.chap.sgrid .cs,.chap.sgrid .grads,.chap.sgrid .rec,.chap.sgrid .cdn,.chap.sgrid .pairs{gap:1px!important;background:var(--line);border:1px solid var(--line);border-radius:24px;overflow:hidden}
+.chap.sgrid .grid>*,.chap.sgrid .donts>*,.chap.sgrid .place>*,.chap.sgrid .rules3>*,.chap.sgrid .cv>*,.chap.sgrid .cs>*,.chap.sgrid .grads>*,.chap.sgrid .rec>*,.chap.sgrid .cdn>*,.chap.sgrid .pairs>*{background:var(--card);border-radius:0!important;min-width:0}
+.chap.sgrid .tile,.chap.sgrid .dn .pv,.chap.sgrid .cv .pv,.chap.sgrid .cs .pv,.chap.sgrid .mins,.chap.sgrid .rules3 div{border-radius:0!important}
+.chap.sgrid .cap,.chap.sgrid .dn p{margin:0;padding:12px 16px 16px}
+.chap.sgrid .place>div{padding:16px}
+.chap.sgrid .chips{padding:0 16px 16px;margin-top:0}
 /* light hero test */
 .hero.lite{background:var(--card);color:var(--ink)}
 .hero.lite::after{display:none}
@@ -617,10 +617,10 @@ main{background:var(--panel);border-radius:24px;padding:12px;min-height:calc(100
   <div class="next"><button class="btn pri" data-go="logo">Next · Logo →</button></div>
 </section>
 
-<section class="chap spec" id="c-logo" data-ch="logo">
-  <div class="hero short lite"><div class="lat" aria-hidden="true"></div><div class="bigsym" data-logo="symbol" aria-hidden="true"></div>
+<section class="chap sgrid" id="c-logo" data-ch="logo">
+  <div class="hero short lgh" style="background-image:url(assets/img/spotlight.jpg);background-position:left 20%"><div class="sym" data-logo="symbol" aria-hidden="true"></div>
     <div class="top"><span>03 · How we look</span><span>3.2</span></div>
-    <div class="bot"><div><h1>Logo</h1><p>The fort, built from stacked units, and the name, locked together. Copy or download any version below; the logo never changes.</p></div></div>
+    <div class="bot"><h1>Logo</h1><div><p>The fort, built from stacked units, and the name, locked together. Use the master files below; the logo never changes.</p></div></div>
   </div>
 
   <div class="sec" id="logo-concept" data-title="Concept · fort, mold, symbol">
@@ -862,7 +862,7 @@ main{background:var(--panel);border-radius:24px;padding:12px;min-height:calc(100
 .cia .a{grid-row:span 2}.cia .f{grid-row:span 2}
 @media(max-width:800px){.cia{grid-template-columns:1fr 1fr}.cia .a,.cia .f{grid-row:auto}}
 </style>
-<section class="chap spec" id="c-color" data-ch="color">
+<section class="chap sgrid" id="c-color" data-ch="color">
   <div class="hero short lt glow">
     <div class="top"><span>03 · How we look</span><span>3.3</span></div>
     <div class="bot"><h1>Color</h1><div><p>Forest green leads. Navy grounds it. Lime signals. A palette from the plant floor and the Ohio landscape.</p></div></div>
