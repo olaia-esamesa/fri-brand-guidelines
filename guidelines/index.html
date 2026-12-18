@@ -129,6 +129,39 @@ html{scroll-behavior:smooth}
 .vg .va button:focus-visible{outline:2px solid var(--forest);outline-offset:-2px}
 .vg .va svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:1.75}
 @media(max-width:600px){.vg{grid-template-columns:1fr}}
+
+
+.tile.onph{position:relative;overflow:hidden}
+.tile.onph img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
+.tile.onph::after{content:"";position:absolute;inset:0;background:linear-gradient(20deg,rgba(0,22,41,.55),rgba(0,22,41,0) 55%)}
+.tile.onph [data-logo]{position:absolute;left:6%;bottom:9%;width:36%;z-index:1}
+.mins>div{display:flex;align-items:flex-end;gap:16px;border-bottom:1px solid var(--line);padding-bottom:16px}
+.mins>div:last-child{border:0;padding:0}
+.mins [data-logo]{border:0!important;padding:0!important}
+.jrny .jsc{overflow-x:auto;scrollbar-width:none}
+.jrny .jsc::-webkit-scrollbar{display:none}
+@media(max-width:700px){.jrny .jsc svg{width:720px;max-width:none}.jrny .jsc{margin:0 calc(-1*clamp(20px,3vw,36px));padding:0 clamp(20px,3vw,36px)}}
+/* journey animation */
+.jrny .jdraw{stroke-dasharray:1;stroke-dashoffset:1}
+.jrny .jo{opacity:0;transform-box:fill-box;transform-origin:center;transform:translateY(6px)}
+.jrny .jlime{stroke-dasharray:1;stroke-dashoffset:1}
+.jrny .jfri{opacity:0;transform-box:fill-box;transform-origin:center;transform:scale(.6)}
+.jrny .jend{opacity:0}
+.jrny .jring{opacity:0;transform-box:fill-box;transform-origin:center}
+.jrny .jpulse{transform-box:fill-box;transform-origin:center}
+.jrny.go .jdraw{transition:stroke-dashoffset 1.9s cubic-bezier(.45,0,.3,1);stroke-dashoffset:0}
+.jrny.go .jo{transition:opacity .45s ease var(--d),transform .45s ease var(--d);opacity:1;transform:none}
+.jrny.go .jfri{transition:opacity .5s ease 1.85s,transform .6s cubic-bezier(.3,1.5,.5,1) 1.85s;opacity:1;transform:none}
+.jrny.go .jring{animation:jring 1.4s ease-out 2.2s 2}
+.jrny.go .jlime{transition:stroke-dashoffset 1.1s cubic-bezier(.45,0,.3,1) 2.35s;stroke-dashoffset:0}
+.jrny.go .jend{transition:opacity .5s ease 3.3s;opacity:1}
+.jrny.go .jpulse{animation:jpulse 2.4s ease-in-out 3.5s infinite}
+@keyframes jring{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.7)}}
+@keyframes jpulse{0%,100%{transform:scale(.7);opacity:.6}50%{transform:scale(1.25);opacity:1}}
+.jrny .jreplay{all:unset;cursor:pointer;font:11px 'Geist Mono',monospace;letter-spacing:.08em;color:rgba(255,255,255,.55);display:inline-flex;gap:6px;align-items:center;margin-top:8px}
+.jrny .jreplay:hover{color:#fff}
+.jrny .jreplay:focus-visible{outline:2px solid #B0E000;outline-offset:4px;border-radius:4px}
+@media(prefers-reduced-motion:reduce){.jrny .jdraw,.jrny .jlime{stroke-dashoffset:0!important;transition:none!important}.jrny .jo,.jrny .jfri,.jrny .jend{opacity:1!important;transform:none!important;transition:none!important}.jrny .jring,.jrny .jpulse{animation:none!important}.jrny .jreplay{display:none}}
 </style>
 </head>
 <body>
@@ -443,25 +476,35 @@ main{background:var(--panel);border-radius:24px;padding:12px;min-height:calc(100
   <div class="sec" id="who-story" data-nav="Our story" data-title="Our story · every path needs a landmark, the fort, the customer journey">
     <div class="sh"><h2>Every path needs a landmark</h2><div><p>Every customer is on a journey of their own, toward growth, revenue and their own goals. The customer is the main character; FRI helps them get there.</p><p>The fort is what makes that journey possible. When the part is hard, we help them launch, deliver and grow. It is also where we come from: Fort Recovery, Ohio, where casting started in 1945 with aluminum horns poured in a backyard.</p></div></div>
     <div class="jrny">
-      <svg viewBox="0 0 1000 300" role="img" aria-label="The customer journey: from start, past a launch deadline, a new platform, a redesign and tooling surprises, to FRI, and on to growth">
-        <defs><pattern id="jg" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="rgba(255,255,255,.06)"/></pattern></defs>
-        <rect width="1000" height="300" fill="url(#jg)"/>
-        <path d="M30 230H170V150H330V230H470V150H600" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="2" stroke-dasharray="6 6"/>
-        <path d="M600 150H700V80H970" fill="none" stroke="#B0E000" stroke-width="3"/>
-        <g font-family="Geist Mono, monospace" font-size="12" letter-spacing="1" fill="rgba(255,255,255,.75)">
-          <circle cx="30" cy="230" r="6" fill="#fff"/><text x="30" y="262" text-anchor="middle">START</text>
-          <circle cx="170" cy="190" r="4" fill="rgba(255,255,255,.6)"/><text x="182" y="194">A LAUNCH DEADLINE</text>
-          <circle cx="250" cy="150" r="4" fill="rgba(255,255,255,.6)"/><text x="250" y="132" text-anchor="middle">A NEW PLATFORM</text>
-          <circle cx="330" cy="190" r="4" fill="rgba(255,255,255,.6)"/><text x="342" y="194">A REDESIGN</text>
-          <circle cx="400" cy="230" r="4" fill="rgba(255,255,255,.6)"/><text x="400" y="262" text-anchor="middle">TOOLING SURPRISES</text>
-          <text x="970" y="62" text-anchor="end" fill="#B0E000">GROWTH · REVENUE · OBJECTIVES</text>
-          <text x="600" y="210" text-anchor="middle" fill="#fff">WITH FRI</text>
+      <div class="jsc"><svg viewBox="0 0 1000 320" role="img" aria-label="The customer journey: from start, past a launch deadline, a new platform, a redesign and tooling surprises, to FRI, and on to growth, revenue and objectives">
+        <defs>
+          <pattern id="jg" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="rgba(255,255,255,.05)"/></pattern>
+          <mask id="jm" maskUnits="userSpaceOnUse"><path class="jdraw" pathLength="1" d="M40 240H200V160H400V240H560V160H668" fill="none" stroke="#fff" stroke-width="8"/></mask>
+          <radialGradient id="jglow"><stop offset="0" stop-color="#B0E000" stop-opacity=".55"/><stop offset="1" stop-color="#B0E000" stop-opacity="0"/></radialGradient>
+        </defs>
+        <rect width="1000" height="320" fill="url(#jg)"/>
+        <path d="M40 240H200V160H400V240H560V160H668" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="2" stroke-dasharray="6 7" mask="url(#jm)"/>
+        <g font-family="Geist Mono, monospace" font-size="12" letter-spacing="1.2" fill="rgba(255,255,255,.72)">
+          <g class="jo" style="--d:0s"><circle cx="40" cy="240" r="6" fill="#fff"/><text x="40" y="274" text-anchor="middle">START</text></g>
+          <g class="jo" style="--d:.45s"><circle cx="200" cy="200" r="5" fill="#001629" stroke="rgba(255,255,255,.75)" stroke-width="2"/><text x="214" y="204">A LAUNCH DEADLINE</text></g>
+          <g class="jo" style="--d:.75s"><circle cx="300" cy="160" r="5" fill="#001629" stroke="rgba(255,255,255,.75)" stroke-width="2"/><text x="300" y="138" text-anchor="middle">A NEW PLATFORM</text></g>
+          <g class="jo" style="--d:1.05s"><circle cx="400" cy="200" r="5" fill="#001629" stroke="rgba(255,255,255,.75)" stroke-width="2"/><text x="414" y="204">A REDESIGN</text></g>
+          <g class="jo" style="--d:1.35s"><circle cx="480" cy="240" r="5" fill="#001629" stroke="rgba(255,255,255,.75)" stroke-width="2"/><text x="480" y="274" text-anchor="middle">TOOLING SURPRISES</text></g>
         </g>
-        <g transform="translate(577 112)"><rect width="46" height="76" rx="0" fill="none"/></g>
-        <circle cx="600" cy="150" r="30" fill="#0F5E4E"/>
-        <g id="jsym" transform="translate(586 133)"></g>
-        <circle cx="970" cy="80" r="7" fill="#B0E000"/>
-      </svg>
+        <path class="jlime" pathLength="1" d="M732 160H800V80H960" fill="none" stroke="#B0E000" stroke-width="3" stroke-linejoin="round"/>
+        <g class="jfri">
+          <circle class="jring" cx="700" cy="160" r="32" fill="none" stroke="#B0E000" stroke-width="1.5"/>
+          <circle cx="700" cy="160" r="32" fill="#0F5E4E"/>
+          <g id="jsym" transform="translate(686 143)"></g>
+          <text x="700" y="220" text-anchor="middle" font-family="Geist Mono, monospace" font-size="12" letter-spacing="1.2" fill="#fff">WITH FRI</text>
+        </g>
+        <g class="jend">
+          <circle class="jpulse" cx="960" cy="80" r="22" fill="url(#jglow)"/>
+          <circle cx="960" cy="80" r="7" fill="#B0E000"/>
+          <text x="960" y="56" text-anchor="end" font-family="Geist Mono, monospace" font-size="12" letter-spacing="1.2" fill="#B0E000">GROWTH · REVENUE · OBJECTIVES</text>
+        </g>
+      </svg></div>
+      <button class="jreplay" type="button" aria-label="Replay the journey animation">↻ REPLAY</button>
       <div class="cap3">
         <div><b>Rooted in community</b>Fort Recovery, Ohio. 40.41° N · 84.78° W.</div>
         <div><b>Built from capabilities</b>Engineering, tooling, casting, machining and finishing.</div>
@@ -688,7 +731,7 @@ main{background:var(--panel);border-radius:24px;padding:12px;min-height:calc(100
     <div class="grid g3">
       <div><div class="tile" style="aspect-ratio:1"><img src="assets/img/avatar.jpg" alt="Phone showing the FRI social profile with the symbol as avatar" loading="lazy"></div><p class="cap"><b>Social avatar</b>White symbol on Forest green.</p></div>
       <div><div class="tile" style="aspect-ratio:1"><img src="assets/img/workwear.jpg" alt="Navy work shirt with the symbol embroidered in white" loading="lazy"></div><p class="cap"><b>Workwear</b>Embroidered, one color.</p></div>
-      <div><div class="tile" style="aspect-ratio:1;display:flex;align-items:flex-end;justify-content:center;gap:28px;padding:24px 24px 40px"><div data-logo="symbol" style="width:64px;color:var(--logo)"></div><div data-logo="symbol" style="width:32px;color:var(--logo)"></div><div data-logo="symbol" style="width:16px;color:var(--logo)"></div></div><p class="cap"><b>Favicon and small UI</b>64, 32 and 16 px: always the solid symbol.</p></div>
+      <div><div class="tile" style="aspect-ratio:1;display:flex;align-items:center;justify-content:center;gap:28px;padding:24px"><div data-logo="symbol" style="width:64px;color:var(--logo)"></div><div data-logo="symbol" style="width:32px;color:var(--logo)"></div><div data-logo="symbol" style="width:16px;color:var(--logo)"></div></div><p class="cap"><b>Favicon and small UI</b>64, 32 and 16 px: always the solid symbol.</p></div>
     </div>
   </div>
   <style>
@@ -783,7 +826,7 @@ main{background:var(--panel);border-radius:24px;padding:12px;min-height:calc(100
       <div><div class="tile" style="aspect-ratio:16/9"><img src="assets/img/onbg1.jpg" alt="White logo on the Signal gradient" loading="lazy"></div><p class="cap"><b>Signal gradient</b>White logo.</p></div>
     </div>
     <div class="grid g2">
-      <div><div class="tile" style="aspect-ratio:16/8"><img src="assets/img/onbg2.jpg" alt="White logo over a photo of the quality lab" loading="lazy"></div><p class="cap"><b>Photography</b>White logo, on a calm part of the image.</p></div>
+      <div><div class="tile onph" style="aspect-ratio:16/8" role="img" aria-label="White logo over a photo of a machined part"><img src="assets/im/w_peop_mi.jpg" alt="" loading="lazy"><div data-logo="horizontal" style="color:#fff"></div></div><p class="cap"><b>Photography</b>White logo, on a calm part of the image.</p></div>
       <div><div class="tile" style="aspect-ratio:16/8"><img src="assets/img/onbg3.jpg" alt="White logo on a brushed metal texture" loading="lazy"></div><p class="cap"><b>Texture</b>White logo.</p></div>
     </div>
   </div>
@@ -2343,6 +2386,11 @@ versions();dlist();
 Promise.all(NAMES.map(n=>fetch('assets/logo/'+n+'.svg').then(r=>r.text()).then(t=>LOGOS[n]=t.trim()))).then(()=>{paint();donts();space()}).catch(()=>{});
 window.claude?.use?.('downloads').then(d=>{DL=d}).catch(()=>{});
 }
+
+/* journey */
+(()=>{const j=document.querySelector('.jrny');if(!j)return;const run=()=>{j.classList.remove('go');void j.offsetWidth;j.classList.add('go')};
+ if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){run();io.disconnect()}}),{threshold:.35});io.observe(j)}else j.classList.add('go');
+ j.querySelector('.jreplay')?.addEventListener('click',run)})();
 </script>
 </body>
 </html>
